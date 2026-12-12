@@ -86,11 +86,21 @@ class TestTheUpdateNotice(unittest.TestCase):
     def test_nothing_is_shown_without_a_newer_version(self):
         self.assertEqual(self.render().strip(), "")
 
-    def test_the_notice_lives_in_the_shared_menu(self):
-        # One header for every page (see test_every_page_carries_the_top_bar), and
-        # the notice lives in the menu that header carries.
+    def test_links_and_messages_sit_below_the_global_menu(self):
+        # The header is the global menu; whatever a page adds - the way back, the
+        # roots warning, the new-version notice - belongs under it, not above.
+        header = (TEMPLATES / "_top.html").read_text(encoding="utf-8")
         menu = (TEMPLATES / "_menu.html").read_text(encoding="utf-8")
-        self.assertIn('{% include "_update.html" %}', menu)
+        closed = header.index("</header>")
+
+        self.assertNotIn('{% include "_update.html" %}', menu)
+        for fragment in (
+            'class="back-link"',
+            '{% include "_roots_warning.html" %}',
+            '{% include "_update.html" %}',
+        ):
+            with self.subTest(fragment=fragment):
+                self.assertGreater(header.index(fragment), closed)
 
 
 if __name__ == "__main__":

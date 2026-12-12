@@ -1,8 +1,5 @@
-{# The menu: the app's name, the bar's items and the genres - on every page.
-   A page may set `back` and `back_label` to offer a way out. #}
-{% if back is defined and back %}
-<a href="{{ back }}" class="back-link">{{ back_label }}</a>
-{% endif %}
+{# The global menu: the app's name, the bar's items and the genres - on every
+   page. Whatever a page wants to say or offer belongs *below* it, never above. #}
 <header class="page-head">
     <div class="page-head-row">
         <a href="/" class="app-name">◉ Moje Rádio</a>
@@ -11,7 +8,11 @@
         <div class="stats">{% include "_menu.html" %}</div>
     </div>
     {% include "_genres.html" %}
-    {% include "_roots_warning.html" %}
 </header>
+{% if back is defined and back %}
+<a href="{{ back }}" class="back-link">{{ back_label }}</a>
+{% endif %}
+{% include "_roots_warning.html" %}
+{% include "_update.html" %}
 {% include "_download_form.html" %}
 {% include "_player.html" %}
