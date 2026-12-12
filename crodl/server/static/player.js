@@ -225,6 +225,23 @@
         save();
     }
 
+    // The menu button on a narrow window folds the bar's items away (see the
+    // media query). It remembers nothing: a new page starts folded.
+    document.addEventListener("click", (event) => {
+        const toggle = event.target.closest("[data-menu-toggle]");
+        if (!toggle) {
+            return;
+        }
+
+        const bar = toggle.closest(".top-bar, .page-head-row");
+        if (!bar) {
+            return;
+        }
+
+        const open = bar.classList.toggle("menu-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
     document.addEventListener("click", (event) => {
         const part = event.target.closest("[data-play]");
         if (part) {

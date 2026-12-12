@@ -1,5 +1,8 @@
 <div class="top-bar">
     <a href="{{ back }}" class="back-link">{{ back_label }}</a>
+    {# On a narrow window the items fold behind this; without JS they stay open. #}
+    <button type="button" class="menu-toggle js-only" data-menu-toggle
+            aria-label="Menu" aria-expanded="false">☰</button>
     <div class="bar-items">
         {% include "_update.html" %}
         {% include "_check.html" %}

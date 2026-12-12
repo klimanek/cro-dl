@@ -510,4 +510,31 @@
         gap: 4px;
     }
     .editor button { align-self: flex-start; }
+    /* Narrow window: the bar's items fold behind a ☰, and the player gives the
+       name a row of its own - above the buttons and the seek bar. Without JS the
+       items stay open (the base rules show them), which is the old behaviour. */
+    html.js .menu-toggle { display: none; }
+    @media (max-width: 820px) {
+        html.js .menu-toggle {
+            background: none;
+            border: 0;
+            color: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            font-size: 1.2em;
+            padding: 0 4px;
+        }
+        .top-bar, .page-head-row { flex-wrap: wrap; }
+        .bar-items, .stats {
+            align-items: flex-start;
+            flex-basis: 100%;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 8px;
+        }
+        html.js .top-bar:not(.menu-open) .bar-items,
+        html.js .page-head-row:not(.menu-open) .stats { display: none; }
+        .player-bar { flex-wrap: wrap; row-gap: 6px; }
+        .player-text { flex: 1 1 100%; order: -1; }
+    }
 </style>

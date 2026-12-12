@@ -14,6 +14,9 @@
 ### Added
 - A part's name in a work's detail is a play control: clicking it starts that
   part, and the play icon beside it does the same.
+- On a window narrower than 820px the bar's items fold behind a ☰ (they stay open
+  without JavaScript), and the player puts the work name on a row of its own,
+  above the buttons and the seek bar.
 
 ## [2.2.1] - 2026-12-12
 
