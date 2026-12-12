@@ -203,13 +203,15 @@
     #player-next {
         padding: 4px 11px 4px 6px !important;
     }
+    /* Play/pause without a button around it: a bare glyph, larger than the arrows
+       beside it. The filled circle pushed the triangle off centre and read as a
+       second, different control. */
     .player-button--main {
-        background-color: var(--accent);
-        border-radius: 50%;
-        color: #06210f;
-        height: 34px;
-        width: 34px;
+        font-size: 1.4em;
+        line-height: 1;
+        padding: 0 8px;
     }
+    .player-button--main:hover { color: var(--accent); }
     .player-text { flex: 1; min-width: 0; }
     .player-title {
         overflow: hidden;
