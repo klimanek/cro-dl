@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1] - 2026-12-12
+
+### Changed
+- A check that found nothing no longer leaves "Zkontrolováno: zatím nic nového."
+  on the library page - the badges on the works say what is new. A check that
+  failed is still said plainly, because an error should be visible.
+
 ## [2.2.0] - 2026-11-24
 
 ### Added

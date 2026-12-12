@@ -11,7 +11,6 @@ from crodl.server.format import (
     added_line,
     broadcast_date,
     changed_line,
-    check_report,
     curated_report,
     czech_count,
     czech_datetime,
@@ -174,21 +173,6 @@ class TestTagsReport(unittest.TestCase):
     def test_a_failed_write_is_said_plainly(self):
         self.assertIn("nepodařilo", tags_report("0") or "")
         self.assertIsNone(tags_report(""))
-
-
-class TestCheckReport(unittest.TestCase):
-    """The note the library shows after "Zkontrolovat nové díly"."""
-
-    def test_something_new(self):
-        self.assertEqual(check_report("2"), "Zkontrolováno: u 2 děl jsou nové díly.")
-        self.assertEqual(check_report("1"), "Zkontrolováno: u 1 díla jsou nové díly.")
-
-    def test_nothing_new(self):
-        self.assertEqual(check_report("0"), "Zkontrolováno: zatím nic nového.")
-
-    def test_without_a_check_nothing_is_said(self):
-        self.assertIsNone(check_report(""))
-        self.assertIsNone(check_report("nonsense"))
 
 
 class TestNewPartsLabel(unittest.TestCase):

@@ -31,15 +31,14 @@ from crodl.server.browse import listing
 from crodl.server.checks import checker
 from crodl.server.downloads import downloads
 from crodl.server.format import (  # noqa: I001
-    GENRES_SHOWN,
     added_line,
     broadcast_date,
     changed_line,
-    check_report,
     curated_report,
     czech_count,
     czech_datetime,
     expired_parts_label,
+    GENRES_SHOWN,
     link_report,
     media_url,
     new_parts_label,
@@ -102,7 +101,6 @@ def template_helpers(request: Request) -> dict[str, Any]:
         "czech_count": czech_count,
         "added_line": added_line,
         "changed_line": changed_line,
-        "check_report": check_report,
         "file_tags": file_tags,
         "title_without_part": title_without_part,
         "genres_shown": GENRES_SHOWN,

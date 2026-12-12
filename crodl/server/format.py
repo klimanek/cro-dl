@@ -92,25 +92,6 @@ def expired_parts_label(count: int) -> str:
     return czech_count(count, "díl nedostupný", "díly nedostupné", "dílů nedostupných")
 
 
-def check_report(param: str) -> Optional[str]:
-    """
-    What the page says after "Zkontrolovat nové díly".
-
-    The number of works that gained something comes back in the query string, so
-    the note survives the redirect after the check.
-    """
-    if not param.isdigit():
-        return None
-
-    found = int(param)
-    if not found:
-        return "Zkontrolováno: zatím nic nového."
-
-    return (
-        f"Zkontrolováno: u {czech_count(found, 'díla', 'děl', 'děl')} jsou nové díly."
-    )
-
-
 def czech_datetime(value: str | datetime) -> str:
     """A timestamp the way a Czech sentence writes it: 8. října, 2026 v 15:36."""
     moment = value if isinstance(value, datetime) else datetime.fromisoformat(value)

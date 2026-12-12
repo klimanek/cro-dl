@@ -35,9 +35,8 @@
         <button type="submit">Stáhnout</button>
     </form>
 
-    {% if check.state == "done" %}
-    <p class="note">{{ check_report(check.found | string) }}</p>
-    {% elif check.state == "failed" %}
+    {# A quiet check says nothing here: the badges on the works carry the news. #}
+    {% if check.state == "failed" %}
     <p class="note">Kontrola nových dílů selhala: {{ check.message }}</p>
     {% endif %}
 
