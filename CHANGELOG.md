@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.2.2] - 2026-12-12
+
+### Fixed
+- `cro-dl --help` crashed on Windows: the help text is Czech and a Windows
+  console encodes as cp1252, so the first `ů` raised UnicodeEncodeError before a
+  word was printed. The entry point now substitutes what the encoding cannot
+  carry instead of dying on it.
+- The play/pause button had a filled green circle that pushed the triangle off
+  centre, and switching between ▶ and ⏸ moved the next-track button on every
+  click. It is a bare, slightly larger glyph in a fixed box now.
+
+### Added
+- A part's name in a work's detail is a play control: clicking it starts that
+  part, and the play icon beside it does the same.
+
 ## [2.2.1] - 2026-12-12
 
 ### Changed

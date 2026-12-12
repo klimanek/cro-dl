@@ -225,6 +225,19 @@ async def download_logic(
 
 
 def run():
+    """
+    Console entry point.
+
+    The help text is Czech and a Windows console encodes as cp1252, so `--help`
+    there raised UnicodeEncodeError before printing a word: asking the stream to
+    substitute what the encoding cannot carry keeps the rest readable instead of
+    killing the command.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(errors="backslashreplace")
+
     # asyncclick's Command runs the async callback in its own event loop;
     # wrapping it in asyncio.run() only nested a second loop around it.
     main()

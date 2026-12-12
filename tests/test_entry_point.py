@@ -1,5 +1,6 @@
 """The console entry point, exercised the way a user runs it."""
 
+import os
 import subprocess
 import sys
 import unittest
@@ -34,8 +35,14 @@ class TestTheEntryPoint(unittest.TestCase):
         result = subprocess.run(
             [sys.executable, "-m", "crodl.run", "--help"],
             capture_output=True,
+            # The child writes cp1252 because of the env below, so read it that
+            # way too; a UTF-8 read would fail on the first Czech letter.
             text=True,
+            encoding="cp1252",
             timeout=30,
+            # A Windows console encodes as cp1252 while the help text is Czech -
+            # this is the condition under which `--help` used to raise.
+            env={**os.environ, "PYTHONIOENCODING": "cp1252"},
         )
 
         self.assertEqual(result.returncode, 0, result.stderr)
