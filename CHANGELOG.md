@@ -1,12 +1,19 @@
 # Changelog
 
-## [2.2.2] - 2026-12-12
+## [2.2.3] - 2026-12-13
+
+### Added
+- The menu carries the download row at every width now, and "Stáhnout" opens it
+  with the cursor already in the field; on a window narrower than 820px the bar's
+  items fold behind a ☰ and the player puts the work name above the buttons.
 
 ### Changed
-- The top bar is tidier: the URL row lives in its menu at every width now,
-  "Stahování" is offered only while something is downloading, the links carry no
-  underline, and the coloured emoji are plain glyphs (⚙, ✎) so they sit level
-  with the text.
+- The top bar is tidier: "Stahování" is offered only while something is
+  downloading, the links carry no underline, the coloured emoji are plain glyphs
+  (⚙, ✎, ◉) that sit level with the text, and the "Žánry:" label is gone - the
+  genre names speak for themselves.
+
+## [2.2.2] - 2026-12-12
 
 ### Fixed
 - `cro-dl --help` crashed on Windows: the help text is Czech and a Windows
@@ -20,12 +27,6 @@
 ### Added
 - A part's name in a work's detail is a play control: clicking it starts that
   part, and the play icon beside it does the same.
-- On a window narrower than 820px the bar's items fold behind a ☰ (they stay open
-  without JavaScript), and the player puts the work name on a row of its own,
-  above the buttons and the seek bar.
-- The URL row on the library page folds into that menu too - it is a whole line
-  that only matters while downloading - and "Stáhnout" in the menu opens it with
-  the cursor already in the field.
 
 ## [2.2.1] - 2026-12-12
 
