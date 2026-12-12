@@ -205,11 +205,16 @@
     }
     /* Play/pause without a button around it: a bare glyph, larger than the arrows
        beside it. The filled circle pushed the triangle off centre and read as a
-       second, different control. */
+       second, different control. The box is fixed because ▶ and ⏸ differ in
+       advance width (an emoji-ish ⏸ also in height) - without it the arrows next
+       to it jump on every click. */
     .player-button--main {
         font-size: 1.4em;
-        line-height: 1;
+        height: 1.3em;
+        line-height: 1.3;
         padding: 0 8px;
+        text-align: center;
+        width: 2.4em;
     }
     .player-button--main:hover { color: var(--accent); }
     .player-text { flex: 1; min-width: 0; }
