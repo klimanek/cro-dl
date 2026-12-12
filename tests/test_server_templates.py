@@ -8,6 +8,23 @@ from crodl.tools.version_check import NewVersion
 TEMPLATES = Path(__file__).resolve().parent.parent / "crodl" / "server" / "templates"
 
 
+class TestAPartNamePlaysThePart(unittest.TestCase):
+    """
+    Clicking a part's name starts that part.
+
+    The name carries the same `data-play` attributes as the play icon, so the one
+    handler in player.js serves both, and without JavaScript it stays plain text
+    with the native player below it.
+    """
+
+    def test_the_name_carries_the_play_data(self):
+        detail = (TEMPLATES / "detail.html").read_text(encoding="utf-8")
+
+        self.assertIn('class="episode-title episode-title--play js-only"', detail)
+        self.assertIn("data-play", detail)
+        self.assertIn('<noscript><span class="episode-title">', detail)
+
+
 def page_templates() -> list[Path]:
     """The templates that are pages, not the partials they include."""
     return sorted(

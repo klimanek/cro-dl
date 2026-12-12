@@ -111,7 +111,20 @@
         <div class="episode-item">
             {% set source = media_url(ep.local_path) %}
             <div class="episode-row">
+                {% if source %}
+                {# The name itself starts the part: same data as the play icon, so
+                   one handler serves both. Without JS it stays plain text. #}
+                <button type="button" class="episode-title episode-title--play js-only"
+                        data-play
+                        data-src="{{ source }}"
+                        data-title="{{ title_without_part(ep.title, ep.part) }}"
+                        data-part="{{ ep.part or '' }}"
+                        data-work="{{ content.title }}"
+                        title="Přehrát: {{ title_without_part(ep.title, ep.part) }}">{{ title_without_part(ep.title, ep.part) }}</button>
+                <noscript><span class="episode-title">{{ title_without_part(ep.title, ep.part) }}</span></noscript>
+                {% else %}
                 <span class="episode-title">{{ title_without_part(ep.title, ep.part) }}</span>
+                {% endif %}
                 {% if ep.part or ep.broadcast_at or ep.duration %}
                 <span class="episode-meta">
                     {% if ep.part %}{{ ep.part }}. díl{% endif %}

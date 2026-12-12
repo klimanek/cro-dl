@@ -418,6 +418,22 @@
         gap: 12px;
     }
     .episode-title { flex: 1; min-width: 0; }
+    /* The name is the play control: it looks like a link, not like a button. */
+    .episode-title--play {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        display: inline;
+        font: inherit;
+        font-weight: bold;
+        padding: 0;
+        text-align: left;
+    }
+    .episode-title--play:hover {
+        color: var(--accent);
+        text-decoration: underline;
+    }
     .episode-meta {
         color: var(--text-secondary);
         font-size: 0.8em;
