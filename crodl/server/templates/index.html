@@ -17,23 +17,7 @@
             {# On a narrow window the items fold behind this; without JS they stay open. #}
             <button type="button" class="menu-toggle js-only" data-menu-toggle
                     aria-label="Menu" aria-expanded="false">☰</button>
-            <div class="stats">
-                {% include "_check.html" %}
-                {% if active_downloads() %}
-                <a href="/downloads">Stahování</a>
-                {% endif %}
-                {# The URL row lives in this menu at every width; the form below is
-                   folded until this asks for it. #}
-                <button type="button" class="menu-item" data-download-toggle
-                        aria-expanded="false">⬇ Stáhnout</button>
-                <a href="/settings">⚙ Nastavení</a>
-                {% if edit_mode %}
-                <a href="/edit-mode?on=0&amp;next={{ request.url.path }}">✓ Hotovo</a>
-                {% else %}
-                <a href="/edit-mode?on=1&amp;next={{ request.url.path }}">✎ Režim úprav</a>
-                {% endif %}
-                {% include "_update.html" %}
-            </div>
+            <div class="stats">{% include "_menu.html" %}</div>
         </div>
         {% include "_genres.html" %}
         {% include "_roots_warning.html" %}

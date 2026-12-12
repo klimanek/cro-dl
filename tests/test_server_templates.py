@@ -87,11 +87,15 @@ class TestTheUpdateNotice(unittest.TestCase):
         self.assertEqual(self.render().strip(), "")
 
     def test_the_library_and_the_top_bar_both_show_it(self):
+        # Both bars carry the same menu now, and the notice lives in the menu.
+        menu = (TEMPLATES / "_menu.html").read_text(encoding="utf-8")
+        self.assertIn('{% include "_update.html" %}', menu)
+
         for name in ("index.html", "_top.html"):
             text = (TEMPLATES / name).read_text(encoding="utf-8")
 
             with self.subTest(template=name):
-                self.assertIn('{% include "_update.html" %}', text)
+                self.assertIn('{% include "_menu.html" %}', text)
 
 
 if __name__ == "__main__":

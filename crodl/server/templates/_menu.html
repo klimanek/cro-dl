@@ -1,0 +1,14 @@
+{# The bar's items - the same on every page, see _top.html and index.html. #}
+{% include "_check.html" %}
+{% if active_downloads() %}
+<a href="/downloads">Stahování</a>
+{% endif %}
+<button type="button" class="menu-item" data-download-toggle
+        aria-expanded="false">⬇ Stáhnout</button>
+<a href="/settings">⚙ Nastavení</a>
+{% if edit_mode %}
+<a href="/edit-mode?on=0&amp;next={{ request.url.path }}">✓ Hotovo</a>
+{% else %}
+<a href="/edit-mode?on=1&amp;next={{ request.url.path }}">✎ Režim úprav</a>
+{% endif %}
+{% include "_update.html" %}

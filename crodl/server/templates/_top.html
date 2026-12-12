@@ -3,16 +3,8 @@
     {# On a narrow window the items fold behind this; without JS they stay open. #}
     <button type="button" class="menu-toggle js-only" data-menu-toggle
             aria-label="Menu" aria-expanded="false">☰</button>
-    <div class="bar-items">
-        {% include "_update.html" %}
-        {% include "_check.html" %}
-        <a href="/settings" class="mode-link" title="Nastavení">⚙ Nastavení</a>
-        {% if edit_mode %}
-        <a href="/edit-mode?on=0&amp;next={{ request.url.path }}" class="mode-link">✓ Hotovo</a>
-        {% else %}
-        <a href="/edit-mode?on=1&amp;next={{ request.url.path }}" class="mode-link">✎ Režim úprav</a>
-        {% endif %}
-    </div>
+    <div class="bar-items">{% include "_menu.html" %}</div>
 </div>
+{% include "_download_form.html" %}
 {% include "_player.html" %}
 {% include "_roots_warning.html" %}

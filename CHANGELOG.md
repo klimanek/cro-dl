@@ -2,6 +2,11 @@
 
 ## [2.2.3] - 2026-12-13
 
+### Fixed
+- A work's detail - and every other page - carries the same menu as the library
+  now: "Stáhnout" with its URL row, the downloads link and the rest. They used to
+  exist only on the first page.
+
 ### Added
 - The menu carries the download row at every width now, and "Stáhnout" opens it
   with the cursor already in the field; on a window narrower than 820px the bar's
