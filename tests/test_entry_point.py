@@ -29,6 +29,19 @@ class TestTheEntryPoint(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn(__version__, result.stdout)
 
+    def test_it_answers_help_with_its_options(self):
+        """What a user is told to pass: a URL, or the word `server`."""
+        result = subprocess.run(
+            [sys.executable, "-m", "crodl.run", "--help"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--no-accents", result.stdout)
+        self.assertIn("--reload", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

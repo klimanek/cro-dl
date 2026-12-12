@@ -174,5 +174,61 @@ class TestMp3Download(unittest.IsolatedAsyncioTestCase):
         yield b"audio-bytes"
 
 
+class TestAPartWithNothingToFetch(unittest.IsolatedAsyncioTestCase):
+    async def test_an_expired_part_is_left_alone(self):
+        """
+        The API still lists a part whose streams are gone: `audioLinks` is empty.
+
+        Nothing may be written and the hook must not fire, or the library would
+        record a file that does not exist.
+        """
+        recorded: list[Path] = []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            work = make_work(directory, "mp3", "https://example.com/file.mp3")
+            work.client.get_episode_data.return_value = {
+                "data": {"attributes": {"title": "Díl", "audioLinks": []}}
+            }
+
+            await work.download(on_downloaded=recorded_into(recorded))
+
+            self.assertEqual(recorded, [])
+            self.assertEqual(list(directory.iterdir()), [])
+
+
+class TestAPartThatIsAlreadyThere(unittest.IsolatedAsyncioTestCase):
+    async def test_a_second_download_neither_fetches_nor_reports(self):
+        """`already_exists()` wraps the whole download: a file on disk wins."""
+        response = mock.Mock()
+        response.status = 200
+        response.headers = {"Content-Length": "11"}
+        response.content.iter_chunked = lambda size: self._chunks()
+        recorded: list[Path] = []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            work = make_work(directory, "mp3", "https://example.com/file.mp3")
+
+            with mock.patch("aiohttp.ClientSession.get") as mock_get:
+                mock_get.return_value.__aenter__.return_value = response
+                await work.download(on_downloaded=recorded_into(recorded))
+
+            voice = directory / "Díl.mp3"
+            voice.write_bytes(b"my own copy")
+            recorded.clear()
+
+            with mock.patch("aiohttp.ClientSession.get") as mock_get:
+                await work.download(on_downloaded=recorded_into(recorded))
+
+            mock_get.assert_not_called()
+            self.assertEqual(recorded, [])
+            self.assertEqual(voice.read_bytes(), b"my own copy")
+
+    @staticmethod
+    async def _chunks():
+        yield b"audio-bytes"
+
+
 if __name__ == "__main__":
     unittest.main()
