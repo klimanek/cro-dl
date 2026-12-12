@@ -514,7 +514,24 @@
        name a row of its own - above the buttons and the seek bar. Without JS the
        items stay open (the base rules show them), which is the old behaviour. */
     html.js .menu-toggle { display: none; }
+    /* "Stáhnout" in the menu on a narrow window; the form it reveals is below. */
+    html.js .menu-item { display: none; }
+    .menu-item {
+        background: none;
+        border: 0;
+        color: var(--accent);
+        cursor: pointer;
+        font: inherit;
+        padding: 0;
+    }
     @media (max-width: 820px) {
+        html.js .menu-item { display: inline-flex; }
+        /* The URL row is a whole line that only matters while downloading: on a
+           phone it stays folded until the menu asks for it. */
+        html.js .add-form { display: none; }
+        html.js .add-form[data-open] { display: flex; }
+        .add-form { margin-bottom: 20px; }
+        .page-head { margin-bottom: 20px; }
         html.js .menu-toggle {
             background: none;
             border: 0;

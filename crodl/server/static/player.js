@@ -225,6 +225,29 @@
         save();
     }
 
+    // "Stáhnout" in the narrow-window menu: reveal the URL row under the bar and
+    // put the cursor in it, the way the form used to sit open there.
+    document.addEventListener("click", (event) => {
+        const toggle = event.target.closest("[data-download-toggle]");
+        if (!toggle) {
+            return;
+        }
+
+        const form = document.querySelector(".add-form");
+        if (!form) {
+            return;
+        }
+
+        const open = form.toggleAttribute("data-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+            const field = form.querySelector("input");
+            if (field) {
+                field.focus();
+            }
+        }
+    });
+
     // The menu button on a narrow window folds the bar's items away (see the
     // media query). It remembers nothing: a new page starts folded.
     document.addEventListener("click", (event) => {

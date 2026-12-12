@@ -17,6 +17,9 @@
 - On a window narrower than 820px the bar's items fold behind a ☰ (they stay open
   without JavaScript), and the player puts the work name on a row of its own,
   above the buttons and the seek bar.
+- The URL row on the library page folds into that menu too - it is a whole line
+  that only matters while downloading - and "Stáhnout" in the menu opens it with
+  the cursor already in the field.
 
 ## [2.2.1] - 2026-12-12
 
