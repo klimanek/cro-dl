@@ -1,7 +1,6 @@
 {# The genres the library knows: a few as links, the rest folded away (item 2). #}
 {% if genres %}
 <div class="genres">
-    <span class="genres-label">Žánry:</span>
     {% for genre in genres[:genres_shown] %}
     <a href="/?zanr={{ genre | urlencode }}" class="genre{% if genre == active_genre %} genre--active{% endif %}">{{ genre }}</a>
     {% endfor %}
