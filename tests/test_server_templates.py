@@ -86,16 +86,11 @@ class TestTheUpdateNotice(unittest.TestCase):
     def test_nothing_is_shown_without_a_newer_version(self):
         self.assertEqual(self.render().strip(), "")
 
-    def test_the_library_and_the_top_bar_both_show_it(self):
-        # Both bars carry the same menu now, and the notice lives in the menu.
+    def test_the_notice_lives_in_the_shared_menu(self):
+        # One header for every page (see test_every_page_carries_the_top_bar), and
+        # the notice lives in the menu that header carries.
         menu = (TEMPLATES / "_menu.html").read_text(encoding="utf-8")
         self.assertIn('{% include "_update.html" %}', menu)
-
-        for name in ("index.html", "_top.html"):
-            text = (TEMPLATES / name).read_text(encoding="utf-8")
-
-            with self.subTest(template=name):
-                self.assertIn('{% include "_menu.html" %}', text)
 
 
 if __name__ == "__main__":

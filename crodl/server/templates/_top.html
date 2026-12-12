@@ -1,10 +1,17 @@
-<div class="top-bar">
-    <a href="{{ back }}" class="back-link">{{ back_label }}</a>
-    {# On a narrow window the items fold behind this; without JS they stay open. #}
-    <button type="button" class="menu-toggle js-only" data-menu-toggle
-            aria-label="Menu" aria-expanded="false">☰</button>
-    <div class="bar-items">{% include "_menu.html" %}</div>
-</div>
+{# The menu: the app's name, the bar's items and the genres - on every page.
+   A page may set `back` and `back_label` to offer a way out. #}
+{% if back is defined and back %}
+<a href="{{ back }}" class="back-link">{{ back_label }}</a>
+{% endif %}
+<header class="page-head">
+    <div class="page-head-row">
+        <a href="/" class="app-name">◉ Moje Rádio</a>
+        <button type="button" class="menu-toggle js-only" data-menu-toggle
+                aria-label="Menu" aria-expanded="false">☰</button>
+        <div class="stats">{% include "_menu.html" %}</div>
+    </div>
+    {% include "_genres.html" %}
+    {% include "_roots_warning.html" %}
+</header>
 {% include "_download_form.html" %}
 {% include "_player.html" %}
-{% include "_roots_warning.html" %}

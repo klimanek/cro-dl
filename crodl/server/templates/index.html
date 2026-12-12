@@ -11,22 +11,7 @@
     {% endif %}
 </head>
 <body>
-    <header class="page-head">
-        <div class="page-head-row">
-            <h1>◉ Moje Rádio</h1>
-            {# On a narrow window the items fold behind this; without JS they stay open. #}
-            <button type="button" class="menu-toggle js-only" data-menu-toggle
-                    aria-label="Menu" aria-expanded="false">☰</button>
-            <div class="stats">{% include "_menu.html" %}</div>
-        </div>
-        {% include "_genres.html" %}
-        {% include "_roots_warning.html" %}
-    </header>
-
-    <form class="add-form" method="post" action="/downloads">
-        <input type="text" name="url" placeholder="https://www.mujrozhlas.cz/…" aria-label="Odkaz na dílo">
-        <button type="submit">Stáhnout</button>
-    </form>
+    {% include "_top.html" %}
 
     {# A quiet check says nothing here: the badges on the works carry the news. #}
     {% if check.state == "failed" %}
@@ -86,8 +71,5 @@
     {% if not collections %}
     <p style="text-align:center; color: var(--text-secondary);">Knihovna je zatím prázdná.</p>
     {% endif %}
-
-    {# This page has a header of its own, so it brings the player with it. #}
-{% include "_player.html" %}
 </body>
 </html>

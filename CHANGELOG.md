@@ -3,9 +3,10 @@
 ## [2.2.3] - 2026-12-13
 
 ### Fixed
-- A work's detail - and every other page - carries the same menu as the library
-  now: "Stáhnout" with its URL row, the downloads link and the rest. They used to
-  exist only on the first page.
+- One header for every page: the app's name, the bar's items with the download row
+  and the genre list are the same on a work's detail, the downloads page, the
+  settings - wherever you are. They used to be only on the first page; the rest of
+  the app got a bare row of links.
 
 ### Added
 - The menu carries the download row at every width now, and "Stáhnout" opens it
