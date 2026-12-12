@@ -90,6 +90,10 @@ def template_helpers(request: Request) -> dict[str, Any]:
     """What every template can use: labels, formatting, the editing mode."""
     return {
         "media_url": media_url,
+        # The bar offers the downloads page only while something is on its way.
+        "active_downloads": lambda: any(
+            job.state == "running" for job in downloads.jobs()
+        ),
         "parts_label": parts_label,
         "records_label": records_label,
         "new_parts_label": new_parts_label,

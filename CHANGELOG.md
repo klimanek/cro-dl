@@ -2,6 +2,12 @@
 
 ## [2.2.2] - 2026-12-12
 
+### Changed
+- The top bar is tidier: the URL row lives in its menu at every width now,
+  "Stahování" is offered only while something is downloading, the links carry no
+  underline, and the coloured emoji are plain glyphs (⚙, ✎) so they sit level
+  with the text.
+
 ### Fixed
 - `cro-dl --help` crashed on Windows: the help text is Czech and a Windows
   console encodes as cp1252, so the first `ů` raised UnicodeEncodeError before a

@@ -18,18 +18,21 @@
             <button type="button" class="menu-toggle js-only" data-menu-toggle
                     aria-label="Menu" aria-expanded="false">☰</button>
             <div class="stats">
-                {# Narrow window: the URL row is distracting, so it hangs off this. #}
+                {% include "_check.html" %}
+                {% if active_downloads() %}
+                <a href="/downloads">Stahování</a>
+                {% endif %}
+                {# The URL row lives in this menu at every width; the form below is
+                   folded until this asks for it. #}
                 <button type="button" class="menu-item" data-download-toggle
                         aria-expanded="false">⬇ Stáhnout</button>
-                {% include "_update.html" %}
-                <a href="/downloads">Stahování</a>
-                {% include "_check.html" %}
-                <a href="/settings">⚙️ Nastavení</a>
+                <a href="/settings">⚙ Nastavení</a>
                 {% if edit_mode %}
                 <a href="/edit-mode?on=0&amp;next={{ request.url.path }}">✓ Hotovo</a>
                 {% else %}
-                <a href="/edit-mode?on=1&amp;next={{ request.url.path }}">✏️ Režim úprav</a>
+                <a href="/edit-mode?on=1&amp;next={{ request.url.path }}">✎ Režim úprav</a>
                 {% endif %}
+                {% include "_update.html" %}
             </div>
         </div>
         {% include "_genres.html" %}
