@@ -3,6 +3,9 @@
 ## [2.2.3] - 2026-12-13
 
 ### Fixed
+- The "Smazat z knihovny" button on the delete page disappeared: the rule that
+  folds the download row away hid every `.add-form`, and that page's own row uses
+  the class too. Only the download row hides now, and a test says so.
 - One header for every page: the app's name, the bar's items with the download row
   and the genre list are the same on a work's detail, the downloads page, the
   settings - wherever you are. They used to be only on the first page; the rest of

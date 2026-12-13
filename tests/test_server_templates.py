@@ -32,6 +32,21 @@ def page_templates() -> list[Path]:
     )
 
 
+class TestTheHiddenDownloadForm(unittest.TestCase):
+    """
+    Only the download form folds away.
+
+    The delete page uses `.add-form` for its own row; hiding every `.add-form`
+    took that page's "Smazat" button off it, and nothing noticed for a while.
+    """
+
+    def test_the_css_hides_the_download_form_by_id(self):
+        css = (TEMPLATES / "_style.html").read_text(encoding="utf-8")
+
+        self.assertIn("html.js #download-form { display: none; }", css)
+        self.assertNotIn("html.js .add-form { display: none; }", css)
+
+
 class TestThePlayerIsIncludedOnce(unittest.TestCase):
     """
     The player bar belongs to the top bar, and to nothing else.

@@ -521,10 +521,11 @@
        name a row of its own - above the buttons and the seek bar. Without JS the
        items stay open (the base rules show them), which is the old behaviour. */
     html.js .menu-toggle { display: none; }
-    /* "Stáhnout" is in the menu at every width now; the form it reveals is below. */
+    /* "Stáhnout" is in the menu at every width now; the form it reveals is below.
+       Only *this* form hides - other pages use .add-form for their own rows. */
     html.js .menu-item { display: inline-flex; }
-    html.js .add-form { display: none; }
-    html.js .add-form[data-open] { display: flex; }
+    html.js #download-form { display: none; }
+    html.js #download-form[data-open] { display: flex; }
     /* The bar is a menu, not prose: links in it carry no underline. */
     .stats a, .bar-items a, .menu-item { text-decoration: none; }
     .menu-item {

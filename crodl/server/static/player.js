@@ -233,7 +233,7 @@
             return;
         }
 
-        const form = document.querySelector(".add-form");
+        const form = document.querySelector("#download-form");
         if (!form) {
             return;
         }
