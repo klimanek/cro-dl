@@ -62,6 +62,11 @@
 
     // The queue page (see /fronta): the same queue, as a list you can play from.
     function renderQueue() {
+        // The bar offers the queue only when there is one.
+        const link = document.getElementById("queue-link");
+        if (link) {
+            link.hidden = queue.length === 0;
+        }
         const list = document.getElementById("queue-list");
         if (!list) {
             return;

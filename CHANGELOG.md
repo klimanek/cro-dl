@@ -12,6 +12,8 @@
   the app got a bare row of links.
 
 ### Added
+- The menu offers "Fronta" while the queue has something in it, and hides the link
+  when it does not - the bar no longer leads to an empty page.
 - The menu carries the download row at every width now, and "Stáhnout" opens it
   with the cursor already in the field; on a window narrower than 820px the bar's
   items fold behind a ☰ and the player puts the work name above the buttons.
