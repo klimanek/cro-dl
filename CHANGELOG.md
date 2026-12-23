@@ -1,19 +1,28 @@
 # Changelog
 
+## [2.2.4] - 2026-12-23
+
+### Fixed
+- The "Smazat z knihovny" button came back on the delete page: the rule that hides
+  the download row hit every `.add-form`, that page's own row included.
+- "Režim úprav" is offered only on a work's own page - the one place it changes
+  anything.
+
+### Added
+- The menu offers "Fronta" while the queue has something in it.
+
+### Changed
+- The header no longer repeats a "Zpět do knihovny" link on every page.
+
 ## [2.2.3] - 2026-12-13
 
 ### Fixed
-- The "Smazat z knihovny" button on the delete page disappeared: the rule that
-  folds the download row away hid every `.add-form`, and that page's own row uses
-  the class too. Only the download row hides now, and a test says so.
 - One header for every page: the app's name, the bar's items with the download row
   and the genre list are the same on a work's detail, the downloads page, the
   settings - wherever you are. They used to be only on the first page; the rest of
   the app got a bare row of links.
 
 ### Added
-- The menu offers "Fronta" while the queue has something in it, and hides the link
-  when it does not - the bar no longer leads to an empty page.
 - The menu carries the download row at every width now, and "Stáhnout" opens it
   with the cursor already in the field; on a window narrower than 820px the bar's
   items fold behind a ☰ and the player puts the work name above the buttons.

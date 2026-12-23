@@ -8,8 +8,11 @@
 {# Shown only while the queue has something in it (see player.js). #}
 <a href="/fronta" id="queue-link" hidden>Fronta</a>
 <a href="/settings">⚙ Nastavení</a>
+{# The edit switch only where a page allows it - a work's own page sets it. #}
+{% if edit_available is defined and edit_available %}
 {% if edit_mode %}
 <a href="/edit-mode?on=0&amp;next={{ request.url.path }}">✓ Hotovo</a>
 {% else %}
 <a href="/edit-mode?on=1&amp;next={{ request.url.path }}">✎ Režim úprav</a>
+{% endif %}
 {% endif %}

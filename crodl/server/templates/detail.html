@@ -11,6 +11,8 @@
 </head>
 <body>
     {% set back = "/" %}
+    {# The edit switch has no meaning anywhere but on a work's own page. #}
+    {% set edit_available = True %}
     {% include "_top.html" %}
 
     {# The work on the left, its parts on the right (one column when narrow). #}

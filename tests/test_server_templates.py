@@ -32,6 +32,22 @@ def page_templates() -> list[Path]:
     )
 
 
+class TestTheEditSwitch(unittest.TestCase):
+    """
+    "Režim úprav" only where it means something: a work's own page.
+
+    Every page draws the same menu now, and a switch that would change nothing
+    there is just noise.
+    """
+
+    def test_the_menu_shows_it_only_where_a_page_allows_it(self):
+        menu = (TEMPLATES / "_menu.html").read_text(encoding="utf-8")
+        detail = (TEMPLATES / "detail.html").read_text(encoding="utf-8")
+
+        self.assertIn("{% if edit_available is defined and edit_available %}", menu)
+        self.assertIn("{% set edit_available = True %}", detail)
+
+
 class TestTheHiddenDownloadForm(unittest.TestCase):
     """
     Only the download form folds away.
